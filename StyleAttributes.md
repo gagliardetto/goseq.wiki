@@ -1,5 +1,3 @@
-# Style Attributes
-
 Style attributes can be applied to components of the sequence diagram to adjust
 their appearance.  They can either be placed on the component themselves, usually
 as key/value pairs surrounded by parenthesis, or they can be applied to all

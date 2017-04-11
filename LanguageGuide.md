@@ -1,5 +1,3 @@
-# Language Guide
-
 Sequence diagrams are defined using a text-based DSL.  The language used is heavily inspired
 from [js-sequence-diagram](http://bramp.github.io/js-sequence-diagrams/) and is a subset
 of the language used by [websequencediagram](http://www.websequencediagrams.com/).

@@ -1,6 +1,4 @@
-# goseq
-
-A text based sequence diagram generator for the command line.
+Welcome to the goseq wiki.
 
 * [Language Guide](LanguageGuide)
 * [Style Attributes](StyleAttributes)
