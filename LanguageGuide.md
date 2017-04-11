@@ -29,11 +29,11 @@ An action is an exchange between two participants.  Actions are defined by speci
 and target participant separated with an arrow pattern (e.g. `->`) and providing a remark following
 the colon, which will appear above the arrow in the generated diagram.
 
-    #!goseq actions1.svg
+    #!goseq actions1.png
     Client->Server: Send request
     Server->Client: Return response
 
-![actions1](actions1.svg)
+![actions1](actions1.png)
 
 Remarks continue to the end of the line.  New-lines can be added by using the `\n` escape sequence.
 If the participant is not recognised, it will be added to the diagram automatically from left to right.
@@ -42,20 +42,20 @@ Note that the arrow pattern must always point from *source* participant to the *
 By using a different arrow pattern between the two participants, the style of the arrow stem and arrow
 head can be changed.  The diagram below shows the currently supported arrow stems and arrow head:
 
-    #!goseq arrowStems.svg
+    #!goseq arrowStems.png
     Source->Target: Solid stem
     Source-->Target: Dashed stem
     Source=>Target: Bold stem
 
-![arrowStems](arrowStems.svg)
+![arrowStems](arrowStems.png)
 
-    #!goseq arrowHeads.svg
+    #!goseq arrowHeads.png
     Source->Target: Solid arrow
     Source->>Target: Open arrow
     Source-\>Target: Upper barbed arrow
     Source-/>Target: Lower barbed arrow
 
-![arrowStems](arrowHeads.svg)
+![arrowStems](arrowHeads.png)
 
 #### Hanging Arrows
 
@@ -63,7 +63,7 @@ An action can use either the `left` or `right` keywords as either the source or 
 the extreme left or right side of the diagram.  This can be used to create hanging arrows which do
 not originate from a participant on the diagram:
 
-    #!goseq hangingArrows.svg
+    #!goseq hangingArrows.png
     left->Client: Fetch web page
     Client->Server: Send request
     Server->right: Do DB lookup
@@ -71,7 +71,7 @@ not originate from a participant on the diagram:
     Server->Client: Return response
     Client->left: Rendered web page
 
-![hangingArrows](hangingArrows.svg)
+![hangingArrows](hangingArrows.png)
 
 #### Self Referencing Actions
 
@@ -79,14 +79,14 @@ An action arrow that loops-back onto the originating participant can be added by
 on both sides of the arrow.  At the moment, the self referencing arrow will always be on the right
 side of the lifeline:
 
-    #!goseq selfRefActions.svg
+    #!goseq selfRefActions.png
     Client->Client: Check cache\nfor web page
     Client->Server: [not in cache] Send request
     Server->Server: Check server\ncache for web page
     Server->Server: [in cache]\nRead from cache
     Server->Client: Return response
 
-![selfRefActions](selfRefActions.svg)
+![selfRefActions](selfRefActions.png)
 
 ## Participants
 
@@ -98,19 +98,19 @@ in which participants appear in the diagram.
 The order of the explicitly declared participants depend on the order of the `participant` keywords:
 participants will appear from left to right:
 
-    #!goseq part1.svg
+    #!goseq part1.png
     participant Server
     participant Client
 
     Client->Server: Send Request
     Server->Client: Return response
 
-![part1](part1.svg)
+![part1](part1.png)
 
 Participants that are not involved in any actions can also be added to the diagram using
 the `participant` keyword:
 
-    #!goseq part2.svg
+    #!goseq part2.png
     participant Server
     participant Proxy
     participant Client
@@ -118,12 +118,12 @@ the `participant` keyword:
     Client->Server: Send Request
     Server->Client: Return response
 
-![part2](part2.svg)
+![part2](part2.png)
 
 Finally, the label used by a participant can be specified by adding a remark to a `participant`
 declaration in a similar way to remarks for actions.
 
-    #!goseq part3.svg
+    #!goseq part3.png
     participant Server: The Server
     participant Proxy: The Proxy\n(not used)
     participant Client: The Client
@@ -131,7 +131,7 @@ declaration in a similar way to remarks for actions.
     Client->Server: Send Request
     Server->Client: Return response
 
-![part3](part3.svg)
+![part3](part3.png)
 
 ## Blocks
 
@@ -143,14 +143,14 @@ multiple alternatives based on some condition.
 Action alternatives can be defined using the `alt` keyword.  Adding this keyword will
 surround all the following actions within the block up to the `end` keyword:
 
-    #!goseq simpleAlt.svg
+    #!goseq simpleAlt.png
     Client->Server: Sender request
     alt: [request in memory]
         Server->Server: Read from memory
     end
     Server->Client: Return response
 
-![simpleAlt](simpleAlt.svg)
+![simpleAlt](simpleAlt.png)
 
 **Note**: the square bracket are not required by the `alt` block, but are usually included in
 sequence diagrams that adhere to the UML standard.
@@ -159,7 +159,7 @@ sequence diagrams that adhere to the UML standard.
 Multiple "branches" can be added to an alternative block using either `elsealt` or `else`.
 As many `elsealt`'s can appear in an alternative block but only one `else` is permitted:
 
-    #!goseq multiElseAlt.svg
+    #!goseq multiElseAlt.png
     Client->Server: Sender request
     alt: [request in memory]
         Server->Server: Read from memory
@@ -170,7 +170,7 @@ As many `elsealt`'s can appear in an alternative block but only one `else` is pe
     end
     Server->Client: Return response
 
-![multiElseAlt](multiElseAlt.svg)
+![multiElseAlt](multiElseAlt.png)
 
 The `alt`, `elsealt` and `else` can take a remark.  Note that the colon is required for each
 of these three keywords, but not the `end` keyword.  `alt` blocks can also be nested.
@@ -180,27 +180,27 @@ of these three keywords, but not the `end` keyword.  `alt` blocks can also be ne
 Optional execution blocks can be added using the `opt` keyword.  This will surround the
 actions following the keyword up to the `end` keyword in an *opt* block:
 
-    #!goseq optBlock.svg
+    #!goseq optBlock.png
     Client->Server: Request something
     opt: [server has a cache]
         Server->Server: Check cache that\nsomething is there
     end
 
-![optBlock](optBlock.svg)
+![optBlock](optBlock.png)
 
 ### Loop Blocks
 
 A sequence of actions that may be executed multiple times can be represented using the
 `loop` block:
 
-    #!goseq loopBlock.svg
+    #!goseq loopBlock.png
     Control->Rocket: Start launch sequence
     loop: count down from 10
         Rocket->Rocket: Announce countdown
     end
     Rocket->Rocket: **Blastoff**
 
-![loopBlock](loopBlock.svg)
+![loopBlock](loopBlock.png)
 
 ## Other Annotations
 
@@ -211,13 +211,13 @@ The following annotations can be added to the diagram.
 Notes can be added to either side or over the life-line of one or many participants.  This is done
 using the `note` keyword, which takes one or two actors and a remark:
 
-    #!goseq notes.svg
+    #!goseq notes.png
     note right of Client: This is the client
     note left of Server: This is the server
     note over Client: This sends request\nto the server
     note over Client,Server: They communicate using HTTP
 
-![notes.svg](notes.svg)
+![notes.png](notes.png)
 
 ### Horizontal Dividers
 
@@ -225,7 +225,7 @@ Horizontal dividers can be added to vertically separate parts of the diagram.  T
 types of dividers: `gap`, `frame` or `line`.  Dividers can also have an optional comment, which
 will appear within the centre of the divider itself:
 
-    #!goseq horizontalDividers.svg
+    #!goseq horizontalDividers.png
     Client->Server: Is it ready?
     horizontal gap: Some time passes
     Server->Client: No.
@@ -234,7 +234,7 @@ will appear within the centre of the divider itself:
     horizontal line
     Server->Client: Yes
 
-![horizontalDividers.svg](horizontalDividers.svg)
+![horizontalDividers.png](horizontalDividers.png)
 
 ## Style Attributes
 
@@ -245,30 +245,30 @@ These are use to control the appearance of constructs, such as participants.
 
 The appearance of participants can be modified by adding parenthesis after the participant name:
 
-    #!goseq styleOnParticipant.svg
+    #!goseq styleOnParticipant.png
     participant Red (color="red")
     participant Green (color="green")
     participant Blue (color="blue"): I am\nBlue
 
-![styleOnParticipant.svg](styleOnParticipant.svg)
+![styleOnParticipant.png](styleOnParticipant.png)
 
 In addition to setting attributes on the constructs themselves, styles can be applied
 to all constructs of a particular type using the `style` keyword.  For example,
 to adjust the style of all participants:
 
-    #!goseq styleBlock.svg
+    #!goseq styleBlock.png
     style participant (
         color="red"
     )
     participant Red
     participant AlsoRed: I am\nalso red
 
-![styleBlock.svg](styleBlock.svg)
+![styleBlock.png](styleBlock.png)
 
 Multiple style keywords can appear in a diagram, with each one applying to constructs
 that follow it:
 
-    #!goseq styleBlock2.svg
+    #!goseq styleBlock2.png
     style participant (
         color="red"
     )
@@ -282,6 +282,6 @@ that follow it:
 
     participant NotRed: I am\nNot Red
 
-![styleBlock2.svg](styleBlock2.svg)
+![styleBlock2.png](styleBlock2.png)
 
 See XXX for a list of possible attributes.
