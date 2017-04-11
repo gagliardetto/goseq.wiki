@@ -29,7 +29,6 @@ An action is an exchange between two participants.  Actions are defined by speci
 and target participant separated with an arrow pattern (e.g. `->`) and providing a remark following
 the colon, which will appear above the arrow in the generated diagram.
 
-    #!goseq actions1.png
     Client->Server: Send request
     Server->Client: Return response
 
@@ -42,14 +41,12 @@ Note that the arrow pattern must always point from *source* participant to the *
 By using a different arrow pattern between the two participants, the style of the arrow stem and arrow
 head can be changed.  The diagram below shows the currently supported arrow stems and arrow head:
 
-    #!goseq arrowStems.png
     Source->Target: Solid stem
     Source-->Target: Dashed stem
     Source=>Target: Bold stem
 
 ![arrowStems](arrowStems.png)
 
-    #!goseq arrowHeads.png
     Source->Target: Solid arrow
     Source->>Target: Open arrow
     Source-\>Target: Upper barbed arrow
@@ -63,7 +60,6 @@ An action can use either the `left` or `right` keywords as either the source or 
 the extreme left or right side of the diagram.  This can be used to create hanging arrows which do
 not originate from a participant on the diagram:
 
-    #!goseq hangingArrows.png
     left->Client: Fetch web page
     Client->Server: Send request
     Server->right: Do DB lookup
@@ -79,7 +75,6 @@ An action arrow that loops-back onto the originating participant can be added by
 on both sides of the arrow.  At the moment, the self referencing arrow will always be on the right
 side of the lifeline:
 
-    #!goseq selfRefActions.png
     Client->Client: Check cache\nfor web page
     Client->Server: [not in cache] Send request
     Server->Server: Check server\ncache for web page
@@ -98,7 +93,6 @@ in which participants appear in the diagram.
 The order of the explicitly declared participants depend on the order of the `participant` keywords:
 participants will appear from left to right:
 
-    #!goseq part1.png
     participant Server
     participant Client
 
@@ -110,7 +104,6 @@ participants will appear from left to right:
 Participants that are not involved in any actions can also be added to the diagram using
 the `participant` keyword:
 
-    #!goseq part2.png
     participant Server
     participant Proxy
     participant Client
@@ -123,7 +116,6 @@ the `participant` keyword:
 Finally, the label used by a participant can be specified by adding a remark to a `participant`
 declaration in a similar way to remarks for actions.
 
-    #!goseq part3.png
     participant Server: The Server
     participant Proxy: The Proxy\n(not used)
     participant Client: The Client
@@ -143,7 +135,6 @@ multiple alternatives based on some condition.
 Action alternatives can be defined using the `alt` keyword.  Adding this keyword will
 surround all the following actions within the block up to the `end` keyword:
 
-    #!goseq simpleAlt.png
     Client->Server: Sender request
     alt: [request in memory]
         Server->Server: Read from memory
@@ -159,7 +150,6 @@ sequence diagrams that adhere to the UML standard.
 Multiple "branches" can be added to an alternative block using either `elsealt` or `else`.
 As many `elsealt`'s can appear in an alternative block but only one `else` is permitted:
 
-    #!goseq multiElseAlt.png
     Client->Server: Sender request
     alt: [request in memory]
         Server->Server: Read from memory
@@ -180,7 +170,6 @@ of these three keywords, but not the `end` keyword.  `alt` blocks can also be ne
 Optional execution blocks can be added using the `opt` keyword.  This will surround the
 actions following the keyword up to the `end` keyword in an *opt* block:
 
-    #!goseq optBlock.png
     Client->Server: Request something
     opt: [server has a cache]
         Server->Server: Check cache that\nsomething is there
@@ -193,7 +182,6 @@ actions following the keyword up to the `end` keyword in an *opt* block:
 A sequence of actions that may be executed multiple times can be represented using the
 `loop` block:
 
-    #!goseq loopBlock.png
     Control->Rocket: Start launch sequence
     loop: count down from 10
         Rocket->Rocket: Announce countdown
@@ -211,7 +199,6 @@ The following annotations can be added to the diagram.
 Notes can be added to either side or over the life-line of one or many participants.  This is done
 using the `note` keyword, which takes one or two actors and a remark:
 
-    #!goseq notes.png
     note right of Client: This is the client
     note left of Server: This is the server
     note over Client: This sends request\nto the server
@@ -225,7 +212,6 @@ Horizontal dividers can be added to vertically separate parts of the diagram.  T
 types of dividers: `gap`, `frame` or `line`.  Dividers can also have an optional comment, which
 will appear within the centre of the divider itself:
 
-    #!goseq horizontalDividers.png
     Client->Server: Is it ready?
     horizontal gap: Some time passes
     Server->Client: No.
@@ -245,7 +231,6 @@ These are use to control the appearance of constructs, such as participants.
 
 The appearance of participants can be modified by adding parenthesis after the participant name:
 
-    #!goseq styleOnParticipant.png
     participant Red (color="red")
     participant Green (color="green")
     participant Blue (color="blue"): I am\nBlue
@@ -256,7 +241,6 @@ In addition to setting attributes on the constructs themselves, styles can be ap
 to all constructs of a particular type using the `style` keyword.  For example,
 to adjust the style of all participants:
 
-    #!goseq styleBlock.png
     style participant (
         color="red"
     )
@@ -268,7 +252,6 @@ to adjust the style of all participants:
 Multiple style keywords can appear in a diagram, with each one applying to constructs
 that follow it:
 
-    #!goseq styleBlock2.png
     style participant (
         color="red"
     )
@@ -277,11 +260,12 @@ that follow it:
     participant AlsoRed: I am\nalso red
 
     style participant (
-        color="blue"
+        color="blue",
+        footer="none"
     )
 
     participant NotRed: I am\nNot Red
 
 ![styleBlock2.png](styleBlock2.png)
 
-See XXX for a list of possible attributes.
+See [Style Attributes](StyleAttributes) for a list of possible style attributes.
