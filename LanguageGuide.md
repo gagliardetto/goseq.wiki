@@ -163,6 +163,20 @@ As many `elsealt`'s can appear in an alternative block but only one `else` is pe
 The `alt`, `elsealt` and `else` can take a remark.  Note that the colon is required for each
 of these three keywords, but not the `end` keyword.  `alt` blocks can also be nested.
 
+### Parallel Blocks
+
+Parallel execution blocks can be added using the `par` keyword.  This will surround the actions following the keyword up to the `end` keyword in an *par* block, indicating parallel threads of execution.  Multiple "threads" can be added using either `elsepar` or `else`:
+
+    Client->Server: Request user login
+    par:
+        Server->DB: Fetch user details
+    elsepar:
+        Server->DB: Fetch account details
+    else:
+        Server->DB: Fetch something else
+    end
+    Server->Client: Return details
+
 ### Optional Blocks
 
 Optional execution blocks can be added using the `opt` keyword.  This will surround the
